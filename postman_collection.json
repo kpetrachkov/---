@@ -1,0 +1,293 @@
+{
+  "info": {
+    "name": "ЛР1 — Puzzles API (вариант 62)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Справка по API — 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": []
+        }
+      }
+    },
+    {
+      "name": "02. Список кроссвордов — 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles"
+          ]
+        }
+      }
+    },
+    {
+      "name": "03. Фильтр query string — 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles?type=crossword&difficulty=hard",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "crossword"
+            },
+            {
+              "key": "difficulty",
+              "value": "hard"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "04. Кроссворд по id — 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles",
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "name": "05. Несуществующий id — 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles",
+            "999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "06. Нечисловой id — 400",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles/abc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles",
+            "abc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "07. Создание — 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Сканворд «Музыкальные инструменты»\",\n  \"type\": \"scanword\",\n  \"difficulty\": \"medium\",\n  \"gridSize\": {\n    \"rows\": 14,\n    \"cols\": 18\n  },\n  \"wordsCount\": 36,\n  \"author\": \"Козлов К. К.\",\n  \"status\": \"draft\",\n  \"tags\": [\n    \"музыка\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "08. Невалидные данные — 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"type\": \"sudoku\",\n  \"difficulty\": \"impossible\",\n  \"wordsCount\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09. Полное обновление — 200",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles/4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles",
+            "4"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Сканворд «Музыкальные инструменты»\",\n  \"type\": \"scanword\",\n  \"difficulty\": \"hard\",\n  \"gridSize\": {\n    \"rows\": 16,\n    \"cols\": 20\n  },\n  \"wordsCount\": 48,\n  \"author\": \"Козлов К. К.\",\n  \"status\": \"published\",\n  \"tags\": [\n    \"музыка\",\n    \"сканворд\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10. Обновление несуществующего — 404",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles",
+            "999"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Сканворд «Музыкальные инструменты»\",\n  \"type\": \"scanword\",\n  \"difficulty\": \"hard\",\n  \"gridSize\": {\n    \"rows\": 16,\n    \"cols\": 20\n  },\n  \"wordsCount\": 48,\n  \"author\": \"Козлов К. К.\",\n  \"status\": \"published\",\n  \"tags\": [\n    \"музыка\",\n    \"сканворд\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "11. Удаление — 204",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles/4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles",
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Повторное удаление — 404",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/puzzles/4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "puzzles",
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Неизвестный маршрут — 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/unknown",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "unknown"
+          ]
+        }
+      }
+    }
+  ]
+}
